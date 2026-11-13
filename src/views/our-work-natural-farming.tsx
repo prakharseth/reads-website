@@ -3,6 +3,7 @@
 import { createFileRoute } from "@/lib/router";
 import { ArrowRight, Leaf } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SafeImage } from "@/components/ui/safe-image";
 import { Eyebrow, FocusBreadcrumb, PageIntroduction, PillarAside, RelatedFocusAreas, Section } from "@/components/layout/Page";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { naturalFarmingPage as page } from "@/lib/site";
@@ -75,7 +76,7 @@ function NaturalFarmingPage() {
 
             <aside className="flex flex-col gap-6 rounded-2xl border bg-card p-7 lg:col-span-5">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-tone">In Partnership With</p>
-              <img src={focus.partner.logo} alt={focus.partner.name} className="h-16 w-auto self-start object-contain" />
+              <SafeImage src={focus.partner.logo} alt={focus.partner.name} fallbackSrc="/images/partners/nabard.png" className="h-16 w-auto self-start object-contain" />
               <div>
                 <p className="font-display text-xl font-extrabold">{focus.partner.name}</p>
                 <p className="mt-2 leading-relaxed text-muted-foreground">{focus.partner.d}</p>
@@ -113,7 +114,7 @@ function NaturalFarmingPage() {
             <ul className="mt-12 grid gap-6 md:grid-cols-3">
               {work.items.map((it) => (
                 <li key={it.t} className="flex flex-col overflow-hidden rounded-2xl bg-card text-card-foreground">
-                  <img src={it.photo} alt={it.photoAlt} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                  <SafeImage src={it.photo} alt={it.photoAlt} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover bg-muted/30" />
                   <div className="flex flex-1 flex-col p-6">
                     <span className="self-start rounded-full bg-tone-soft px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-tone">
                       {it.tag}
@@ -126,11 +127,12 @@ function NaturalFarmingPage() {
             </ul>
 
             <div className="mt-6 grid overflow-hidden rounded-2xl bg-card text-card-foreground md:grid-cols-2">
-              <img
+              <SafeImage
                 src={work.training.photo}
                 alt={work.training.photoAlt}
                 loading="lazy"
-                className="aspect-[16/9] h-full w-full object-cover md:aspect-auto"
+                decoding="async"
+                className="aspect-[16/9] h-full w-full object-cover bg-muted/30 md:aspect-auto"
               />
               <div className="flex flex-col justify-center p-7 sm:p-10">
                 <span className="self-start rounded-full bg-accent px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-accent-foreground">

@@ -842,15 +842,15 @@ export const committee = [
 
 // Partner names from the content document (section 6.4). Descriptions name only the
 // project or activity recorded on readsorg.com; partners without a recorded project carry none.
-export const partners: { img: string; n: string; d: string; logo?: string; noLogo?: boolean }[] = [
-  { img: "nabard", n: "NABARD", d: "Tribal Development Fund (WADI), watershed development, JIVA natural farming, LEDP and the Bipatpur Rural Haat." },
-  { img: "nab-foundation", n: "NABFOUNDATION", logo: `${B}/images/partners/nab-foundation.png`, d: "Kuposhan Se Bachav health and nutrition project, Manora block." },
-  { img: "iit-bombay", n: "IIT Bombay", d: "Beekeeping project in Manora block, with the District Mineral Foundation." },
-  { img: "chhattisgarh-govt", n: "Government of Chhattisgarh", d: "Farmer training through the Comprehensive Skill Development Scheme for Agriculture (CSSDA)." },
-  { img: "unicef", n: "UNICEF", d: "" },
-  { img: "giz", n: "GIZ", logo: `${B}/images/partners/giz-india.jpg`, d: "" },
-  { img: "iit-roorkee", n: "IIT Roorkee", d: "" },
-  { img: "azim-premji", n: "Azim Premji Foundation", logo: `${B}/images/partners/azim-premji.jpeg`, d: "" },
+export const partners: { img: string; n: string; d: string; logo: string; noLogo?: boolean }[] = [
+  { img: "nabard", n: "NABARD", logo: "/images/partners/nabard.png", d: "Tribal Development Fund (WADI), watershed development, JIVA natural farming, LEDP and the Bipatpur Rural Haat." },
+  { img: "nab-foundation", n: "NABFOUNDATION", logo: "/images/partners/nab-foundation.png", d: "Kuposhan Se Bachav health and nutrition project, Manora block." },
+  { img: "iit-bombay", n: "IIT Bombay", logo: "/images/partners/iit-bombay.png", d: "Beekeeping project in Manora block, with the District Mineral Foundation." },
+  { img: "chhattisgarh-govt", n: "Government of Chhattisgarh", logo: "/images/partners/chhattisgarh-govt.png", d: "Farmer training through the Comprehensive Skill Development Scheme for Agriculture (CSSDA)." },
+  { img: "unicef", n: "UNICEF", logo: "/images/partners/unicef.png", d: "" },
+  { img: "giz", n: "GIZ", logo: "/images/partners/giz-india.jpg", d: "" },
+  { img: "iit-roorkee", n: "IIT Roorkee", logo: "/images/partners/iit-roorkee.png", d: "" },
+  { img: "azim-premji", n: "Azim Premji Foundation", logo: "/images/partners/azim-premji.jpeg", d: "" },
 ];
 
 /**

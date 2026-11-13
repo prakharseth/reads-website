@@ -3,6 +3,7 @@ import { Link } from "@/lib/router";
 import { ArrowRight, Check, ChevronRight, Mail } from "lucide-react";
 import { B, contact, focusAreaPaths, focusAreas, navExtraActive, pillars, type SectionNavItem } from "@/lib/site";
 import { isActivePath, useActivePath } from "@/hooks/use-active-section";
+import { SafeImage } from "@/components/ui/safe-image";
 
 /** Addresses a navigation item stays lit on, beyond its own page and its children. */
 const extraActive = navExtraActive;
@@ -487,11 +488,12 @@ export function RelatedFocusAreas({ title, areas }: { title: string; areas: read
               {...(a.hash ? { hash: a.hash } : {})}
               className="group relative block aspect-[4/5] overflow-hidden rounded-2xl sm:aspect-[4/3] md:aspect-[4/5]"
             >
-              <img
+              <SafeImage
                 src={a.photo}
                 alt={a.photoAlt}
                 loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 bg-muted/30"
               />
               <span className="absolute inset-0 bg-gradient-to-t from-hero via-hero/30 to-transparent" />
               <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-6 text-hero-foreground">
@@ -550,11 +552,12 @@ export function CtaBand() {
             </div>
           </div>
           <div className="relative min-h-[18rem] lg:min-h-full">
-            <img
-              src={`${B}/images/hero/hero-slide-5-community.jpg`}
+            <SafeImage
+              src="/images/hero/hero-slide-5-community.jpg"
               alt="Community members gathered in an open field"
               loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover bg-muted/30"
             />
           </div>
         </div>

@@ -5,6 +5,7 @@ import { ArrowRight, Eye, Target } from "lucide-react";
 import { EditorialIntro, Eyebrow, SectionHeading, SectionNav } from "@/components/layout/Page";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { Button } from "@/components/ui/button";
+import { SafeImage } from "@/components/ui/safe-image";
 import { MemberCard } from "@/components/layout/Members";
 import { aboutPage, aboutSections, committee, partners, stats, timeline } from "@/lib/site";
 import { useActiveSection } from "@/hooks/use-active-section";
@@ -75,12 +76,12 @@ function AboutPage() {
             <ul className="grid grid-cols-2 gap-4">
               {aboutPage.identity.photos.map((photo, i) => (
                 <li key={photo.src} className={i === 0 ? "col-span-2" : ""}>
-                  <img
+                  <SafeImage
                     src={photo.src}
                     alt={photo.alt}
                     loading={i === 0 ? "eager" : "lazy"}
                     decoding="async"
-                    className={`w-full rounded-2xl object-cover ring-1 ring-border ${
+                    className={`w-full rounded-2xl object-cover ring-1 ring-border bg-muted/30 ${
                       i === 0 ? "aspect-[16/9]" : "aspect-[4/3]"
                     }`}
                   />
@@ -222,7 +223,7 @@ function AboutPage() {
                 key={p.n}
                 className="flex min-h-32 flex-col items-center justify-center rounded-2xl border bg-card px-4 py-6 text-center"
               >
-                <img src={p.logo ?? `/images/partners/${p.img}.png`} alt={`${p.n} logo`} loading="lazy" className="max-h-20 w-auto max-w-full object-contain" />
+                <SafeImage src={p.logo} alt={`${p.n} logo`} fallbackSrc="/images/partners/nabard.png" loading="lazy" decoding="async" className="max-h-20 w-auto max-w-full object-contain" />
               </li>
             ))}
           </ul>

@@ -5,6 +5,7 @@ import { Award as AwardIcon, CalendarDays, ArrowRight, MapPin } from "lucide-rea
 import { EditorialIntro, IndexAside, Section, SectionHeading } from "@/components/layout/Page";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { awardCoverage, awards } from "@/lib/awards";
+import { SafeImage } from "@/components/ui/safe-image";
 
 const DESCRIPTION =
   "Recognition received by READS for its work with rural and tribal communities: the India Pride Award 2025, the Sant Ishwar Vishisht Seva Samman 2023 and a district Prashasti Patra.";
@@ -83,7 +84,7 @@ function AwardsPage() {
               {a.photos.map((ph, k) => (
                 <li key={ph.src} className={k === 0 ? "col-span-2" : ""}>
                   <figure>
-                    <img
+                    <SafeImage
                       src={ph.src}
                       alt={ph.alt}
                       loading={k === 0 ? "eager" : "lazy"}
@@ -105,7 +106,7 @@ function AwardsPage() {
           {awardCoverage.map((c) => (
             <li key={c.src}>
               <figure className="overflow-hidden rounded-2xl border bg-card">
-                <img src={c.src} alt={c.alt} loading="lazy" className="w-full object-contain" />
+                <SafeImage src={c.src} alt={c.alt} loading="lazy" decoding="async" className="w-full object-contain bg-muted/20" />
                 <figcaption className="border-t p-4 text-sm font-semibold">{c.caption}</figcaption>
               </figure>
             </li>

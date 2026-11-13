@@ -3,6 +3,7 @@ import { HeartHandshake, Menu, Minus, Plus, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { nav, navCta, navExtraActive, navMenus, org, type NavMenu, type NavMenuLink } from "@/lib/site";
 import { isActivePath, useActivePath } from "@/hooks/use-active-section";
+import { SafeImage } from "@/components/ui/safe-image";
 
 /** Router props for a menu link: its page, plus an optional section and library filter. */
 const linkProps = (link: NavMenuLink) => ({
@@ -192,7 +193,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-6">
         <Link to="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
-          <img src={org.logo} alt={`${org.name} logo`} className="h-9 w-9 rounded-full object-cover" />
+          <SafeImage src={org.logo} alt={`${org.name} logo`} fallbackSrc="/images/reads-logo.png" loading="eager" decoding="async" className="h-9 w-9 rounded-full object-cover" />
           <span className="leading-tight">
             <span className="block font-display text-base font-extrabold">{org.name}</span>
             <span className="block text-[11px] text-muted-foreground">{org.tagline}</span>

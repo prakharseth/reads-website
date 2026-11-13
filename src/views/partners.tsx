@@ -4,6 +4,7 @@ import { createFileRoute } from "@/lib/router";
 import { CtaBand, PageIntroduction, Section, SectionNav } from "@/components/layout/Page";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { aboutPageLinks, partners } from "@/lib/site";
+import { SafeImage } from "@/components/ui/safe-image";
 
 export const Route = createFileRoute("/partners")({
   head: () => ({
@@ -45,7 +46,7 @@ function PartnersPage() {
           {partners.map((p) => (
             <li key={p.n} className="flex flex-col items-center rounded-2xl border bg-card p-8 text-center transition-shadow hover:shadow-md">
               <div className="flex h-20 items-center justify-center">
-                <img src={p.logo ?? `/images/partners/${p.img}.png`} alt={`${p.n} logo`} className="max-h-20 w-auto max-w-full object-contain" loading="lazy" />
+                <SafeImage src={p.logo} alt={`${p.n} logo`} fallbackSrc="/images/partners/nabard.png" className="max-h-20 w-auto max-w-full object-contain" loading="lazy" decoding="async" />
               </div>
             </li>
           ))}

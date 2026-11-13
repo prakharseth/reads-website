@@ -12,6 +12,7 @@ import {
 import { Eyebrow } from "@/components/layout/Page";
 import { Button } from "@/components/ui/button";
 import { donateCauses, homePage, org, payment } from "@/lib/site";
+import { SafeImage } from "@/components/ui/safe-image";
 
 const causeIcons = [Sprout, Droplets, Users];
 
@@ -37,10 +38,13 @@ export function DonateQrCard({
         <ScanLine className="h-4 w-4" /> {payment.heading}
       </span>
       <div className="mx-auto mt-6 w-full max-w-[16rem] rounded-2xl border-2 border-dashed border-primary/30 bg-background p-3">
-        <img
+        <SafeImage
           src={payment.qr}
           alt={`${org.name} donation QR code`}
+          fallbackSrc="/images/pnb-upi-qr.png"
           className="aspect-square w-full object-contain"
+          loading="eager"
+          decoding="async"
         />
       </div>
       <p className="mx-auto mt-5 max-w-xs text-sm leading-relaxed text-muted-foreground">
@@ -129,11 +133,13 @@ export function SupportSection() {
               <ScanLine className="h-4 w-4 text-accent" /> {payment.heading}
             </span>
             <div className="mt-6 w-full max-w-[15rem] rounded-2xl bg-card p-3 shadow-xl">
-              <img
+              <SafeImage
                 src={payment.qr}
                 alt={`${org.name} donation QR code`}
+                fallbackSrc="/images/pnb-upi-qr.png"
                 className="aspect-square w-full object-contain"
-                loading="lazy"
+                loading="eager"
+                decoding="async"
               />
             </div>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-hero-muted">Works with {payment.apps}.</p>

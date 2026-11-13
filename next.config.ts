@@ -1,6 +1,39 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Static asset caching headers: Ensures images and fonts load instantly from Vercel edge CDN
+  // and local browser disk cache without repeated network trips.
+  async headers() {
+    return [
+      {
+        source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/fonts/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/reports/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
+    ];
+  },
   // Old addresses already shared in print and email keep working.
   async redirects() {
     return [

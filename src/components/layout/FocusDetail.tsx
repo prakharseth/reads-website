@@ -1,5 +1,6 @@
 import { Eyebrow, FocusBreadcrumb, PageIntroduction, PillarAside, RelatedFocusAreas, Section, type RelatedArea } from "./Page";
 import { SiteShell } from "./SiteShell";
+import { SafeImage } from "@/components/ui/safe-image";
 
 type FocusDetailContent = {
   name: string;
@@ -31,7 +32,7 @@ export function FocusDetail({ page }: { page: FocusDetailContent }) {
               <p className="mt-3 leading-relaxed text-muted-foreground">{page.focus.description}</p>
             </div>
           </div>
-          <img src={page.focus.photo} alt={page.focus.photoAlt} loading="lazy" className="aspect-[4/3] w-full rounded-lg object-cover" />
+          <SafeImage src={page.focus.photo} alt={page.focus.photoAlt} loading="eager" decoding="async" className="aspect-[4/3] w-full rounded-lg object-cover bg-muted/30" />
         </div>
       </Section>
       <Section id="our-work" tinted>
@@ -43,7 +44,7 @@ export function FocusDetail({ page }: { page: FocusDetailContent }) {
         <ul className="mt-10 grid gap-6 md:grid-cols-3">
           {page.work.items.map((item, i) => (
             <li key={item.title} className="flex flex-col overflow-hidden rounded-lg border bg-card">
-              <img src={item.photo} alt={item.photoAlt} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+              <SafeImage src={item.photo} alt={item.photoAlt} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover bg-muted/30" />
               <div className="flex-1 p-6">
                 <span className="text-sm font-bold text-primary">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-3 text-xl font-bold">{item.title}</h3>

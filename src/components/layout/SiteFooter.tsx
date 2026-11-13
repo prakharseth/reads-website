@@ -1,6 +1,7 @@
 import { Facebook, HeartHandshake, Instagram, Linkedin, Mail, MapPin, Phone, Youtube } from "lucide-react";
 import { Link } from "@/lib/router";
 import { contact, focusAreaPaths, focusAreas, org, socials } from "@/lib/site";
+import { SafeImage } from "@/components/ui/safe-image";
 
 const socialIcon: Record<string, typeof Instagram> = {
   Facebook,
@@ -25,7 +26,7 @@ export function SiteFooter() {
         {/* Who we are */}
         <div>
           <div className="flex items-center gap-3">
-            <img src={org.logo} alt={`${org.name} logo`} className="h-11 w-11 rounded-full object-cover" />
+            <SafeImage src={org.logo} alt={`${org.name} logo`} fallbackSrc="/images/reads-logo.png" loading="lazy" decoding="async" className="h-11 w-11 rounded-full object-cover" />
             <span>
               <span className="block font-display text-lg font-extrabold leading-tight text-hero-foreground">
                 {org.name}

@@ -12,6 +12,7 @@ import { StoryCard } from "@/components/layout/NewsItems";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { Button } from "@/components/ui/button";
 import { stories } from "@/lib/site";
+import { SafeImage } from "@/components/ui/safe-image";
 
 export const Route = createFileRoute("/news_/stories/$slug")({
   loader: ({ params }) => {
@@ -88,12 +89,12 @@ function StoryPage() {
       {/* 02 — STORY PHOTOGRAPH (inside the story, not at the top of the page) */}
       <section className="bg-background pt-12 sm:pt-16">
         <figure className="mx-auto max-w-4xl px-6">
-          <img
+          <SafeImage
             src={`/images/stories/${story.slug}.jpg`}
             alt={story.title}
             loading="eager"
             decoding="async"
-            className="aspect-[16/10] w-full rounded-2xl object-cover ring-1 ring-border"
+            className="aspect-[16/10] w-full rounded-2xl object-cover ring-1 ring-border bg-muted/30"
           />
           <figcaption className="mt-3 text-sm text-muted-foreground">{story.byline}</figcaption>
         </figure>

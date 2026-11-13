@@ -12,6 +12,7 @@ import {
 import { StoryCard } from "@/components/layout/NewsItems";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { newsSections, newsStories, stats, stories } from "@/lib/site";
+import { SafeImage } from "@/components/ui/safe-image";
 
 const section = newsStories;
 
@@ -85,12 +86,12 @@ function StoriesPage() {
       <Section id="featured-story">
         <Eyebrow>Featured story</Eyebrow>
         <article className="mt-6 grid overflow-hidden rounded-2xl border bg-card lg:grid-cols-[1.05fr_1fr]">
-          <img
+          <SafeImage
             src={`/images/stories/${lead.slug}.jpg`}
             alt={lead.title}
             loading="eager"
             decoding="async"
-            className="h-full min-h-[16rem] w-full object-cover"
+            className="h-full min-h-[16rem] w-full object-cover bg-muted/30"
           />
           <div className="flex flex-col justify-center p-7 sm:p-10">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">{lead.byline}</p>

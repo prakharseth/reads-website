@@ -6,6 +6,7 @@ import { EditorialIntro, PageBreadcrumb, Section, SectionHeading } from "@/compo
 import { SiteShell } from "@/components/layout/SiteShell";
 import { PostCard } from "@/components/layout/NewsItems";
 import { Button } from "@/components/ui/button";
+import { SafeImage } from "@/components/ui/safe-image";
 import { allPosts, findPost, formatPostDate } from "@/lib/reads-posts";
 import { newsEvents, newsLatest } from "@/lib/site";
 
@@ -41,7 +42,7 @@ function ArticlePage() {
       <EditorialIntro eyebrow={section.label} titleLead={post.title} intro={formatPostDate(post.date)} />
       <Section>
         <article className="mx-auto max-w-3xl">
-          {post.photo && <img src={post.photo} alt={post.title} loading="eager" decoding="async" className="mb-10 max-h-[36rem] w-full rounded-lg object-contain" />}
+          {post.photo && <SafeImage src={post.photo} alt={post.title} loading="eager" decoding="async" className="mb-10 max-h-[36rem] w-full rounded-lg object-contain bg-muted/30" />}
           <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
             {post.body.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
           </div>

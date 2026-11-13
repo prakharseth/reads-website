@@ -10,6 +10,7 @@ import { CtaBand, Eyebrow, Section } from "@/components/layout/Page";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { formatPostDate, newsPosts } from "@/lib/reads-posts";
 import { Button } from "@/components/ui/button";
+import { SafeImage } from "@/components/ui/safe-image";
 import {
   B,
   approachThemes,
@@ -108,7 +109,7 @@ function Hero() {
         <div className="relative aspect-[4/3] w-full sm:aspect-[16/10] md:absolute md:inset-0 md:aspect-auto">
           <div className="absolute inset-0 overflow-hidden">
             {slides.map((s, idx) => (
-              <img
+              <SafeImage
                 key={s.img}
                 src={`${B}${s.img}`}
                 alt={idx === i ? s.alt : ""}
@@ -117,7 +118,7 @@ function Hero() {
                 className={`home-hero-image hero-slide-img absolute inset-0 h-full w-full object-cover transition-opacity duration-[1200ms] ${
                   idx === i ? "hero-zoom opacity-100" : "opacity-0"
                 }`}
-                loading="eager"
+                loading={idx === 0 ? "eager" : "lazy"}
                 decoding="async"
               />
             ))}
@@ -268,7 +269,7 @@ function About() {
       <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
         <div data-reveal className="relative pb-6 pr-4 sm:pb-8 sm:pr-8">
           <div className="aspect-[4/3] w-full overflow-hidden rounded-3xl shadow-xl">
-            <img
+            <SafeImage
               data-parallax="6"
               src={`${B}${page.about.image}`}
               alt={page.about.imageAlt}
@@ -348,12 +349,13 @@ function Pillars() {
             key={p.slug}
             className={`${p.tone} pillar-card group flex flex-col overflow-hidden rounded-2xl border border-t-4 border-t-tone bg-card`}
           >
-            <div className="relative aspect-[4/3] overflow-hidden">
-              <img
+            <div className="relative aspect-[4/3] overflow-hidden bg-muted/30">
+              <SafeImage
                 src={`${B}${p.photo}`}
                 alt={p.photoAlt}
                 className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                loading="lazy"
+                loading="eager"
+                decoding="async"
               />
               <span className="absolute left-4 top-4 rounded-md bg-tone px-2.5 py-1 font-display text-sm font-extrabold text-tone-foreground shadow-md">
                 {p.n}
@@ -418,8 +420,8 @@ function Index() {
               key={s.slug}
               className="group flex flex-col overflow-hidden rounded-2xl border bg-card transition-shadow hover:shadow-lg"
             >
-              <div className="overflow-hidden">
-                <img
+              <div className="overflow-hidden bg-muted/30">
+                <SafeImage
                   src={`${B}/images/stories/${s.slug}.jpg`}
                   alt={s.title}
                   className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -456,8 +458,8 @@ function Index() {
         />
         <div data-reveal-stagger className="mt-10 grid items-start gap-8 lg:grid-cols-5">
           <article className="group overflow-hidden rounded-2xl border bg-card lg:col-span-3">
-            <div className="overflow-hidden">
-              <img
+            <div className="overflow-hidden bg-muted/30">
+              <SafeImage
                 src={`${B}${news[0].photo}`}
                 alt={news[0].photoAlt}
                 className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -480,11 +482,12 @@ function Index() {
                 key={n.t}
                 className="group flex flex-col gap-5 rounded-2xl border bg-card p-5 transition-shadow hover:shadow-lg sm:flex-row"
               >
-                <img
+                <SafeImage
                   src={`${B}${n.photo}`}
                   alt={n.photoAlt}
-                  className="aspect-[16/10] w-full shrink-0 rounded-xl object-cover sm:aspect-square sm:h-32 sm:w-32"
+                  className="aspect-[16/10] w-full shrink-0 rounded-xl object-cover bg-muted/30 sm:aspect-square sm:h-32 sm:w-32"
                   loading="lazy"
+                  decoding="async"
                 />
                 <div className="flex flex-col">
                   <p className="text-xs font-semibold uppercase tracking-wider text-primary">{n.tag}</p>
@@ -516,7 +519,14 @@ function Index() {
                 aria-hidden={idx >= logoPartners.length}
                 className="grid h-28 w-56 shrink-0 place-items-center rounded-2xl border bg-card p-5"
               >
-                <img src={p.logo ?? `${B}/images/partners/${p.img}.png`} alt={`${p.n} logo`} className="max-h-20 max-w-full object-contain" />
+                <SafeImage
+                  src={p.logo}
+                  alt={`${p.n} logo`}
+                  fallbackSrc="/images/partners/nabard.png"
+                  className="max-h-20 max-w-full object-contain"
+                  loading="eager"
+                  decoding="async"
+                />
               </li>
             ))}
           </ul>

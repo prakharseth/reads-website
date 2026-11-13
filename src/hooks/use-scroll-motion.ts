@@ -67,7 +67,7 @@ export function useScrollMotion(root: RefObject<HTMLElement | null>) {
             duration: 1,
             ease: "power3.out",
             delay: Number(n.dataset["reveal"]) || 0,
-            scrollTrigger: { trigger: n, start: "top 88%" },
+            scrollTrigger: { trigger: n, start: "top 88%", once: true },
           }),
         );
 
@@ -78,7 +78,7 @@ export function useScrollMotion(root: RefObject<HTMLElement | null>) {
             duration: 0.9,
             ease: "power3.out",
             stagger: 0.12,
-            scrollTrigger: { trigger: n, start: "top 85%" },
+            scrollTrigger: { trigger: n, start: "top 85%", once: true },
           }),
         );
 
@@ -119,19 +119,25 @@ export function useScrollMotion(root: RefObject<HTMLElement | null>) {
       }
       ctx = mm;
 
-      const handler = () => ScrollTrigger.refresh();
-      onImgLoad = handler;
+      const debouncedRefresh = () => {
+        if (refreshTimer) clearTimeout(refreshTimer);
+        refreshTimer = setTimeout(() => {
+          ScrollTrigger.refresh();
+        }, 100);
+      };
+      onImgLoad = debouncedRefresh;
       el.querySelectorAll("img").forEach((img) => {
         if (!img.complete) {
           pendingImgs.push(img);
-          img.addEventListener("load", handler, { once: true });
+          img.addEventListener("load", debouncedRefresh, { once: true });
+          img.addEventListener("error", debouncedRefresh, { once: true });
         }
       });
 
       ScrollTrigger.refresh();
       refreshTimer = setTimeout(() => {
         ScrollTrigger.refresh();
-      }, 250);
+      }, 300);
     })();
 
     return () => {

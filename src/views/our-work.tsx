@@ -4,6 +4,7 @@ import { createFileRoute, Link } from "@/lib/router";
 import { ArrowRight } from "lucide-react";
 import { EditorialIntro, Eyebrow, SectionHeading, SectionNav } from "@/components/layout/Page";
 import { SiteShell } from "@/components/layout/SiteShell";
+import { SafeImage } from "@/components/ui/safe-image";
 import {
   focusAreaPaths,
   focusAreas,
@@ -75,12 +76,12 @@ function OurWorkPage() {
           >
             <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 lg:grid-cols-12 lg:gap-16">
               <figure className={`lg:col-span-5 ${flip ? "lg:order-2" : ""}`}>
-                <img
+                <SafeImage
                   src={p.photo}
                   alt={p.photoAlt}
                   loading={i === 0 ? "eager" : "lazy"}
                   decoding="async"
-                  className="aspect-[4/3] w-full rounded-2xl object-cover"
+                  className="aspect-[4/3] w-full rounded-2xl object-cover bg-muted/30"
                 />
               </figure>
 
@@ -139,11 +140,12 @@ function OurWorkPage() {
           <ol className="mt-12 grid gap-x-12 lg:grid-cols-2">
             {initiatives.map((it, i) => (
               <li key={it.t} className="group relative flex gap-5 border-t py-7">
-                <img
+                <SafeImage
                   src={it.photo}
                   alt={it.photoAlt}
                   loading="lazy"
-                  className="h-24 w-28 shrink-0 rounded-xl object-cover sm:h-28 sm:w-36"
+                  decoding="async"
+                  className="h-24 w-28 shrink-0 rounded-xl object-cover bg-muted/30 sm:h-28 sm:w-36"
                 />
                 <div className="min-w-0">
                   <p className="flex flex-wrap items-center gap-x-3 gap-y-1">

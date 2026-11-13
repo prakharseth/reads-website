@@ -23,6 +23,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Eyebrow } from "@/components/layout/Page";
+import { SafeImage } from "@/components/ui/safe-image";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import {
@@ -179,25 +180,33 @@ function ResourcesPage() {
 
           {/* Fanned stack of real covers */}
           <div className="relative mx-auto hidden h-[25rem] w-full max-w-md sm:block lg:col-span-5" aria-hidden>
-            <img
+            <SafeImage
               src="/images/videos/PiKfDOo_sx0.jpg"
               alt=""
-              className="absolute left-0 top-24 w-56 rotate-[-9deg] rounded-xl border-4 border-card object-cover shadow-xl"
+              loading="eager"
+              decoding="async"
+              className="absolute left-0 top-24 w-56 rotate-[-9deg] rounded-xl border-4 border-card object-cover shadow-xl bg-muted/30"
             />
-            <img
+            <SafeImage
               src="/images/gallery/gallery-wadi-1.jpg"
               alt=""
-              className="absolute right-2 top-2 w-44 rotate-[7deg] rounded-md border bg-card shadow-xl"
+              loading="eager"
+              decoding="async"
+              className="absolute right-2 top-2 w-44 rotate-[7deg] rounded-md border bg-card shadow-xl bg-muted/30"
             />
-            <img
+            <SafeImage
               src="/images/reports/annual-report-2023-24-cover.jpg"
               alt=""
-              className="absolute left-1/2 top-6 w-52 -translate-x-1/2 rotate-[-2deg] rounded-md shadow-2xl ring-1 ring-border"
+              loading="eager"
+              decoding="async"
+              className="absolute left-1/2 top-6 w-52 -translate-x-1/2 rotate-[-2deg] rounded-md shadow-2xl ring-1 ring-border bg-muted/30"
             />
-            <img
+            <SafeImage
               src="/images/beekeeping/beekeeping-programme-2.jpg"
               alt=""
-              className="absolute bottom-0 right-0 h-32 w-48 rotate-[5deg] rounded-xl border-4 border-card object-cover shadow-xl"
+              loading="eager"
+              decoding="async"
+              className="absolute bottom-0 right-0 h-32 w-48 rotate-[5deg] rounded-xl border-4 border-card object-cover shadow-xl bg-muted/30"
             />
           </div>
         </div>
@@ -391,13 +400,13 @@ function ResourcesPage() {
           <div className="hidden grid-cols-3 gap-3 lg:grid" aria-hidden>
             {["/images/gallery/gallery-wadi-3.jpg", "/images/beekeeping/beekeeping-programme-3.jpg", "/images/gallery/gallery-watershed-3.jpg"].map(
               (src, i) => (
-                <img
+                <SafeImage
                   key={src}
                   src={src}
                   alt=""
                   loading="lazy"
                   decoding="async"
-                  className={`aspect-[3/4] w-full rounded-xl object-cover ring-1 ring-hero-foreground/20 ${i === 1 ? "translate-y-6" : ""}`}
+                  className={`aspect-[3/4] w-full rounded-xl object-cover ring-1 ring-hero-foreground/20 bg-muted/30 ${i === 1 ? "translate-y-6" : ""}`}
                 />
               ),
             )}
@@ -435,11 +444,12 @@ function ResourceCard({ r, onView }: { r: ResourceItem; onView: () => void }) {
   const thumb = (
     <div className={`relative overflow-hidden ${isDoc ? "bg-muted" : "bg-hero"} aspect-[16/10]`}>
       {r.thumb ? (
-        <img
+        <SafeImage
           src={r.thumb}
           alt=""
           loading="lazy"
-          className={`h-full w-full transition-transform duration-500 group-hover:scale-105 ${
+          decoding="async"
+          className={`h-full w-full transition-transform duration-500 group-hover:scale-105 bg-muted/30 ${
             isDoc ? "mx-auto mt-4 w-auto max-w-[60%] rounded-sm object-cover object-top shadow-lg" : "object-cover"
           }`}
         />
@@ -567,7 +577,7 @@ function Viewer({ item, onClose }: { item: ResourceItem | null; onClose: () => v
 
             {current && (
               <div className="relative flex h-[min(60vh,520px)] w-full items-center justify-center overflow-hidden bg-hero">
-                <img key={current.src} src={current.src} alt={current.alt} className="block h-full w-full object-contain" />
+                <SafeImage key={current.src} src={current.src} alt={current.alt} loading="eager" decoding="async" className="block h-full w-full object-contain" />
                 {images.length > 1 && (
                   <>
                     <button
@@ -629,7 +639,7 @@ function Viewer({ item, onClose }: { item: ResourceItem | null; onClose: () => v
                       aria-current={i === idx ? "true" : undefined}
                       className={`h-16 w-24 shrink-0 overflow-hidden rounded-lg ring-2 ${i === idx ? "ring-primary" : "ring-transparent opacity-70 hover:opacity-100"}`}
                     >
-                      <img src={im.src} alt="" className="h-full w-full object-cover" />
+                      <SafeImage src={im.src} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
                     </button>
                   ))}
                 </div>

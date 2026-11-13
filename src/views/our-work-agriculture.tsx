@@ -3,6 +3,7 @@
 import { createFileRoute, Link } from "@/lib/router";
 import { ArrowRight, Factory, Handshake, Trees, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SafeImage } from "@/components/ui/safe-image";
 import { Eyebrow, FocusBreadcrumb, PageIntroduction, PillarAside, RelatedFocusAreas, Section } from "@/components/layout/Page";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { agriculturePage as page, stories } from "@/lib/site";
@@ -65,15 +66,15 @@ function AgriculturePage() {
         <Section id="our-focus">
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="grid grid-cols-2 gap-4 lg:col-span-5">
-              <img
+              <SafeImage
                 src={photoMain.src}
                 alt={photoMain.alt}
                 loading="eager"
                 decoding="async"
-                className="col-span-2 aspect-[16/10] w-full rounded-2xl object-cover shadow-lg"
+                className="col-span-2 aspect-[16/10] w-full rounded-2xl object-cover shadow-lg bg-muted/30"
               />
-              <img src={photoA.src} alt={photoA.alt} loading="lazy" decoding="async" className="aspect-square w-full rounded-2xl object-cover" />
-              <img src={photoB.src} alt={photoB.alt} loading="lazy" decoding="async" className="aspect-square w-full rounded-2xl object-cover" />
+              <SafeImage src={photoA.src} alt={photoA.alt} loading="lazy" decoding="async" className="aspect-square w-full rounded-2xl object-cover bg-muted/30" />
+              <SafeImage src={photoB.src} alt={photoB.alt} loading="lazy" decoding="async" className="aspect-square w-full rounded-2xl object-cover bg-muted/30" />
             </div>
 
             <div className="lg:col-span-7">
@@ -154,12 +155,12 @@ function AgriculturePage() {
             <ul className="mt-8 grid gap-6 md:grid-cols-3">
               {fieldStories.map((s) => (
                 <li key={s.slug} className="flex flex-col overflow-hidden rounded-2xl border bg-card">
-                  <img
+                  <SafeImage
                     src={`/images/stories/${s.slug}.jpg`}
                     alt={s.title}
                     loading="lazy"
                     decoding="async"
-                    className="aspect-[4/3] w-full object-cover"
+                    className="aspect-[4/3] w-full object-cover bg-muted/30"
                   />
                   <div className="flex flex-1 flex-col p-6">
                     <p className="text-xs font-semibold uppercase tracking-[0.14em] text-tone">{s.byline}</p>

@@ -218,6 +218,10 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
+
+  img {
+    content-visibility: auto;
+  }
 }
 
 @layer base {
