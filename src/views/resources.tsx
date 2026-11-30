@@ -23,6 +23,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Eyebrow } from "@/components/layout/Page";
+import { trackEvent } from "@/lib/analytics";
 import { SafeImage } from "@/components/ui/safe-image";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -339,7 +340,19 @@ function ResourcesPage() {
           {results.length ? (
             <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {results.map((r) => (
-                <ResourceCard key={r.id} r={r} onView={() => setOpen(r)} />
+                <ResourceCard
+                  key={r.id}
+                  r={r}
+                  onView={() => {
+                    trackEvent("resource_view", {
+                      resource_id: r.id,
+                      resource_title: r.title,
+                      resource_category: r.cat,
+                      resource_type: r.type,
+                    });
+                    setOpen(r);
+                  }}
+                />
               ))}
             </ul>
           ) : (
