@@ -6,22 +6,17 @@ import { EditorialIntro, Eyebrow, SectionHeading, SectionNav } from "@/component
 import { SiteShell } from "@/components/layout/SiteShell";
 import { Button } from "@/components/ui/button";
 import { SafeImage } from "@/components/ui/safe-image";
-import { MemberCard } from "@/components/layout/Members";
-import { aboutPage, aboutSections, committee, partners, stats, timeline } from "@/lib/site";
+import { OfficerCard } from "@/components/layout/Members";
+import { aboutPage, aboutSections, partners, stats, timeline } from "@/lib/site";
+import { team, teamGroups, teamIn } from "@/lib/team";
 import { useActiveSection } from "@/hooks/use-active-section";
 
 /** Module-level so the section observer is built once. */
 // Members, Milestones and Partners are listed too so no other item stays lit while they are read.
 const sectionIds = ["who-we-are", "members", "vision-mission", "milestones", "partners"];
 
-/** The three office-bearers shown on About Us; everyone else is on the Our Members page. */
-const leaders = committee.slice(0, 3);
-
-/** Each committee group with how many people sit in it, in the order they first appear. */
-const memberGroups = Array.from(new Set(committee.map((m) => m.group))).map((group) => ({
-  group,
-  count: committee.filter((m) => m.group === group).length,
-}));
+/** President, Secretary and Treasurer; everyone else is on the Our Members page. */
+const leaders = teamIn("Office Bearers");
 
 /** Every About Us section shares this frame; alternating tones keep each one visibly separate. */
 const sectionFrame = "scroll-mt-32 border-t py-20 sm:py-24";
@@ -122,17 +117,17 @@ function AboutPage() {
             </div>
             <Button asChild size="lg" className="h-12 font-display font-bold">
               <Link to={aboutPage.members.to}>
-                {aboutPage.members.allCta} ({committee.length}) <ArrowRight />
+                {aboutPage.members.allCta} ({team.length}) <ArrowRight />
               </Link>
             </Button>
           </div>
 
           <ul className="mt-8 flex flex-wrap gap-3">
-            {memberGroups.map((g) => (
+            {teamGroups.map((g) => (
               <li key={g.group} className="rounded-full border bg-card px-4 py-2 text-sm">
                 <span className="font-display font-bold">{g.group}</span>
                 <span className="ml-2 font-semibold text-primary">
-                  {g.count} {g.count === 1 ? "member" : "members"}
+                  {g.count} members
                 </span>
               </li>
             ))}
@@ -143,8 +138,8 @@ function AboutPage() {
           </p>
           <ul className="mt-4 grid gap-4 md:grid-cols-3">
             {leaders.map((m) => (
-              <li key={m.name} className="[&>div]:h-full">
-                <MemberCard member={m} compact />
+              <li key={m.name}>
+                <OfficerCard member={m} />
               </li>
             ))}
           </ul>

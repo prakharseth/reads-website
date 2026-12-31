@@ -176,8 +176,10 @@ export const approachThemes = [
 ];
 
 
-// Donations: the QR code is the only payment detail shown on the site. QR image lives in public/images/.
+// Donations. `qr` is the bank's QR image (public/images/); `payee` is what that same QR contains,
+// used on the Donate page to make a QR code with the donor's amount filled in. Change both together.
 export const payment = {
+  payee: { pa: "9406055439m@pnb", pn: "RURAL EDUCATION AND DEVELOPMENT", mc: "8999" },
   heading: "Scan to Donate",
   qr: "/images/pnb-upi-qr.png",
   apps: "Google Pay, PhonePe, Paytm, BHIM or any bank UPI app",
@@ -828,17 +830,6 @@ export const strategicInitiatives = [
 ];
 
 export { type Story, stories } from "./reads-stories";
-
-// Working Committee, names and roles as published on readsorg.com/workingcommittee.
-export const committee = [
-  { name: "Rajesh Kumar Gupta", role: "President", group: "Office Bearers", note: "" },
-  { name: "Ravi Singh", role: "Vice-President", group: "Office Bearers", note: "" },
-  { name: "Manoj Kumar", role: "Secretary", group: "Office Bearers", note: "" },
-  { name: "Arshi Hanfi", role: "Joint Secretary", group: "Office Bearers", note: "" },
-  { name: "Goverdhan Hota", role: "Treasurer", group: "Office Bearers", note: "" },
-  { name: "Rajeshwar Saahu", role: "Member", group: "Members", note: "" },
-  { name: "Priya Ali", role: "Member", group: "Members", note: "" },
-];
 
 // Partner names from the content document (section 6.4). Descriptions name only the
 // project or activity recorded on readsorg.com; partners without a recorded project carry none.
@@ -1558,9 +1549,10 @@ export const donateCauses = [
 export type DonatePurpose = {
   id: string;
   pillar: string;
-  roman: string;
-  value: string;
+  /** Heading on the "Where Your Support Goes" card. */
   label: string;
+  /** Programme name the donor picks in the form; sent with the payment and the receipt request. */
+  programme: string;
   desc: string;
   focus: string[];
 };
@@ -1569,38 +1561,34 @@ export const donatePurposes: DonatePurpose[] = [
   {
     id: "pillar-1",
     pillar: "Pillar I",
-    roman: "I",
-    value: "Pillar I: Sustainable Agriculture & Horticulture",
-    label: "Sustainable Agriculture & Horticulture",
-    desc: "Supporting farmers with improved practices, crop diversification, WADI fruit orchards and natural farming.",
-    focus: ["Agriculture", "Natural Farming", "Horticulture"],
+    label: "Agriculture & Horticulture",
+    programme: "Sustainable Agriculture & Horticulture",
+    desc: "Introducing lucrative crops like mango, cashew, and strawberry, scaling tomato cultivation, and setting up post-processing facilities.",
+    focus: ["Agriculture", "Horticulture", "Natural Farming"],
   },
   {
     id: "pillar-2",
     pillar: "Pillar II",
-    roman: "II",
-    value: "Pillar II: Water, Soil & Climate Resilience",
-    label: "Water, Soil & Climate Resilience",
-    desc: "Promoting watershed development, soil conservation, water harvesting structures and climate-responsive practices.",
+    label: "Water Conservation",
+    programme: "Water, Soil & Climate Resilience",
+    desc: "Promoting watershed management and water conservation techniques to ensure reliable water resources and community resilience.",
     focus: ["Water & Soil Conservation", "Climate Resilience"],
   },
   {
     id: "pillar-3",
     pillar: "Pillar III",
-    roman: "III",
-    value: "Pillar III: Community Well-being & Livelihoods",
-    label: "Community Well-being & Livelihoods",
-    desc: "Strengthening women's SHGs, livestock-based livelihoods, health & nutrition awareness and household resilience.",
+    label: "Women Empowerment",
+    programme: "Community Well-being & Livelihoods",
+    desc: "Empowering women through education, livelihood support, and over 600 Self-Help Groups to foster economic independence and leadership.",
     focus: ["Women Empowerment", "Livelihood & Livestock", "Health & Nutrition"],
   },
   {
     id: "pillar-4",
     pillar: "Pillar IV",
-    roman: "IV",
-    value: "Pillar IV: Markets, Institutions & Rural Development",
-    label: "Markets, Institutions & Rural Development",
-    desc: "Supporting Farmer Producer Organisations (FPOs), value addition, rural haats, market linkages and local institutions.",
-    focus: ["FPO & Market Linkages", "Institution Building", "Rural Development"],
+    label: "Institution Building",
+    programme: "Markets, Institutions & Rural Development",
+    desc: "Forming farmer organizations and community institutions for collective action, capacity building, and sustainable development.",
+    focus: ["Institution Building", "FPO & Market Linkages", "Rural Development"],
   },
 ];
 
@@ -1633,9 +1621,7 @@ export const membersPage = {
   titleAccent: "Community Development.",
   intro:
     "READS is guided by its governing body and management team. The organisation's leadership provides institutional direction, oversight and support for programmes implemented with rural communities.",
-  groupsTitle: "By role",
-  /** Shown under the heading until real member photographs are supplied. */
-  photosNote: "Member photographs will be added to these cards as they are supplied.",
+  groupsTitle: "On this page",
 };
 
 /** News & Events: the three dedicated sections reached from the landing page. */

@@ -314,7 +314,6 @@
     var(--hero);
 }
 .support-frame { box-shadow: 0 40px 80px -48px color-mix(in oklab, var(--hero) 55%, transparent); }
-.donate-qr-card { box-shadow: 0 30px 60px -30px color-mix(in oklab, var(--primary) 55%, transparent); }
 
 /* Home hero: full photo, with a see-through green gradient only behind the text (left) on wide screens */
 .home-hero { background: var(--hero); }
@@ -341,3 +340,48 @@
   border-top: 3px solid var(--accent);
   box-shadow: 0 28px 60px -32px color-mix(in oklab, var(--hero) 75%, transparent);
 }
+
+/* Donate page: form fields, amount choices, steps and summary */
+.donation-input {
+  width: 100%;
+  min-height: 2.875rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--input);
+  border-radius: var(--radius);
+  background: var(--card);
+  font-weight: 400;
+}
+.donation-input:focus { outline: 2px solid var(--ring); outline-offset: 2px; }
+.donation-step { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; color: var(--muted-foreground); }
+.donation-step span {
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+.donation-step[data-active="true"] { color: var(--primary); }
+.donation-step[data-active="true"] span { border-color: var(--primary); background: var(--primary); color: var(--primary-foreground); }
+.donation-choice {
+  min-height: 2.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--foreground);
+  font-weight: 700;
+}
+.donation-choice[aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: var(--primary-foreground); }
+.programme-option {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.programme-option:has(input:checked) { border-color: var(--primary); background: var(--secondary); }
+.programme-option:has(input:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+.programme-option input { accent-color: var(--primary); }
+.donation-summary { border-top: 3px solid var(--accent); }

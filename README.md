@@ -35,6 +35,7 @@ point at it.
 | What | Where |
 | --- | --- |
 | All page text, menus, contact details, figures, galleries | `src/lib/site.ts` |
+| Members, their roles and write-ups | `src/lib/team.ts` (photos in `public/images/team`) |
 | News and project articles | `src/lib/reads-posts.ts` |
 | Awards & Achievements | `src/lib/awards.ts` |
 | Page layouts | `src/views/*.tsx` (one file per page) |
@@ -43,6 +44,10 @@ point at it.
 | Colours, fonts and styles | `src/styles.css` |
 | Photos, logos, fonts, PDFs | `public/images`, `public/fonts`, `public/reports` |
 | Old addresses that forward to new pages | `next.config.ts` |
+
+The Donate page makes a UPI QR code with the donor's amount for the account in
+`payment` (`src/lib/site.ts`). It takes no payment itself and stores no donor
+details; the receipt request opens the donor's own email app.
 
 The contact form opens the visitor's own email app with the message filled
 in; it does not store messages, so no database is needed.

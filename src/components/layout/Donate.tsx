@@ -22,55 +22,6 @@ export const donateSteps = [
   { icon: Wallet, t: "Enter an amount and pay" },
 ] as const;
 
-/** The READS UPI QR code — the only payment detail shown anywhere on the site. */
-export function DonateQrCard({
-  className = "",
-  showSteps = true,
-}: {
-  className?: string;
-  showSteps?: boolean;
-}) {
-  return (
-    <div
-      className={`donate-qr-card relative rounded-[2rem] border bg-card p-6 text-center sm:p-8 ${className}`}
-    >
-      <span className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-1.5 font-display text-sm font-bold text-primary-foreground">
-        <ScanLine className="h-4 w-4" /> {payment.heading}
-      </span>
-      <div className="mx-auto mt-6 w-full max-w-[16rem] rounded-2xl border-2 border-dashed border-primary/30 bg-background p-3">
-        <SafeImage
-          src={payment.qr}
-          alt={`${org.name} donation QR code`}
-          fallbackSrc="/images/pnb-upi-qr.png"
-          className="aspect-square w-full object-contain"
-          loading="eager"
-          decoding="async"
-        />
-      </div>
-      <p className="mx-auto mt-5 max-w-xs text-sm leading-relaxed text-muted-foreground">
-        Works with {payment.apps}.
-      </p>
-      {showSteps && (
-        <ol className="mt-6 grid grid-cols-3 gap-2 border-t pt-6">
-          {donateSteps.map((s, i) => (
-            <li
-              key={s.t}
-              className="flex flex-col items-center gap-2 text-xs font-semibold leading-snug text-foreground"
-            >
-              <span className="grid h-9 w-9 place-items-center rounded-full bg-accent-soft text-primary">
-                <s.icon className="h-4 w-4" />
-              </span>
-              <span>
-                <span className="text-primary">{i + 1}.</span> {s.t}
-              </span>
-            </li>
-          ))}
-        </ol>
-      )}
-    </div>
-  );
-}
-
 /** Home-page donation section: why to give (what it funds) beside where to give (the QR code), in one framed panel. */
 export function SupportSection() {
   const s = homePage.support;
